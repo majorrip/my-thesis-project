@@ -70,3 +70,37 @@ under decentralized (FedAvg) training.
 ├── LICENSE                     # MIT License
 └── README.md                   # Project documentation
 ```
+
+---
+
+## 🔁 Reproducing the results
+
+```bash
+git clone https://github.com/majorrip/my-thesis-project.git
+cd my-thesis-project
+pip install -r requirements.txt
+cd code
+
+python train.py                    # quick smoke test of the JEPA training loop
+python evaluate_placement.py       # regularizer-placement grid (central finding) → results/placement.json
+python evaluate_multiseed.py       # 5-seed robustness study
+python evaluate_fixes.py           # shared-embedding fix + linear probe
+python evaluate_federated.py       # two-node FedAvg study
+```
+
+Each script writes its metrics to `results/`. Everything runs on CPU. The Colab notebook in `notebooks/` reproduces the full suite end to end.
+
+The compiled thesis is at [`latex_report/main.pdf`](latex_report/main.pdf).
+
+## 📄 Citation
+
+```bibtex
+@mastersthesis{karim2026edgeverify,
+  title  = {Preventing Representation Collapse in Decentralized Joint-Embedding Predictive Architectures (JEPAs)},
+  author = {Karim, Atif},
+  school = {BRAC University},
+  year   = {2026},
+  month  = may
+}
+```
+
